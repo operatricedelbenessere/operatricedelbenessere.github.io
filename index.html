@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<!-- Versione vetrina (statica) del sito, generata dal progetto "eli" (templates/index.html + data/content.json).
+     Il modulo contatti apre il programma di posta del visitatore con il messaggio già pronto. -->
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elisa Magni | Operatrice Shiatsu – Massaggiatrice Olistica</title>
+  <meta name="description" content="Spazio sicuro e accogliente per ritrovare equilibrio e benessere. Trattamenti personalizzati a cura di Elisa Magni, operatrice Shiatsu e massaggiatrice olistica.">
+  <meta property="og:title" content="Elisa Magni | Operatrice Shiatsu – Massaggiatrice Olistica">
+  <meta property="og:description" content="Spazio sicuro e accogliente per ritrovare equilibrio e benessere. Trattamenti personalizzati a cura di Elisa Magni, operatrice Shiatsu e massaggiatrice olistica.">
+  <meta property="og:image" content="elisa-profilo.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="logo-symbol.svg">
+  <link rel="alternate icon" type="image/jpeg" href="elisa-profilo.jpg">
+  
+  <!-- Font Google: Cormorant Garamond per intestazioni eleganti, Inter per il testo leggibile -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Alpine.js per interattività (menu, modali, filtri) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  
+  <!-- AOS (Animate On Scroll) per transizioni eleganti -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Configurazione Custom di Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#e5e6d1',        // Sfondo primario (verde salvia tenue/panna)
+              primary: '#35293b',   // Colore principale (viola prugna scuro)
+              accent: '#4e3b54',    // Tonalità viola accento
+              light: '#eff0e4',     // Variante chiarissima per le card
+              darkMuted: '#514556', // Testo secondario
+              border: 'rgba(53, 41, 59, 0.12)'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Stile CSS personalizzato per scrollbar e finezze tipografiche -->
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e5e6d1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #35293b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4e3b54;
+    }
+    
+    /* Focus outline accessibili e personalizzate */
+    *:focus-visible {
+      outline: 2px solid #35293b;
+      outline-offset: 4px;
+    }
+
+    /* Stile per effetto sfocatura vetrata custom */
+    .glass-nav {
+      background-color: rgba(229, 230, 209, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-primary font-sans antialiased selection:bg-brand-primary selection:text-brand-bg leading-relaxed" 
+      x-data="massageApp()" 
+      x-init="initApp()">
+
+  <!-- NAVBAR MOBILE (Sticky e vetrata su schermi piccoli) -->
+  <header class="lg:hidden sticky top-0 z-50 glass-nav border-b border-brand-border px-6 py-4 flex items-center justify-between">
+    <a href="#inizio" class="block focus:outline-none hover:opacity-90 transition-opacity">
+      <img src="logo-horizontal.svg" alt="Elisa Magni - Operatrice Shiatsu – Massaggiatrice Olistica" class="h-9 w-auto">
+    </a>
+    
+    <!-- Hamburger Menu Mobile -->
+    <button @click="mobileMenuOpen = !mobileMenuOpen" 
+            class="p-2 -mr-2 text-brand-primary focus:outline-none" 
+            aria-label="Apri menu">
+      <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg x-show="mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: none;">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- MENU LATERALE MOBILE (Overlay) -->
+  <div x-show="mobileMenuOpen" 
+       x-transition:enter="transition ease-out duration-300"
+       x-transition:enter-start="opacity-0 translate-y-[-10px]"
+       x-transition:enter-end="opacity-100 translate-y-0"
+       x-transition:leave="transition ease-in duration-200"
+       x-transition:leave-start="opacity-100 translate-y-0"
+       x-transition:leave-end="opacity-0 translate-y-[-10px]"
+       class="lg:hidden fixed inset-x-0 top-[65px] z-40 bg-brand-bg border-b border-brand-border shadow-lg p-6 space-y-4 flex flex-col font-serif text-xl"
+       style="display: none;">
+    <a href="#chi-sono" @click="mobileMenuOpen = false" class="py-2 border-b border-brand-border/40 hover:pl-2 transition-all duration-300">Chi Sono</a>
+    <a href="#trattamenti" @click="mobileMenuOpen = false" class="py-2 border-b border-brand-border/40 hover:pl-2 transition-all duration-300">Trattamenti</a>
+    <a href="#filosofia" @click="mobileMenuOpen = false" class="py-2 border-b border-brand-border/40 hover:pl-2 transition-all duration-300">La Filosofia</a>
+    <a href="#contatti" @click="mobileMenuOpen = false" class="py-2 border-b border-brand-border/40 hover:pl-2 transition-all duration-300">Contatti</a>
+    <a href="#prezzi" @click="mobileMenuOpen = false" class="py-2 border-b border-brand-border/40 hover:pl-2 transition-all duration-300">Prezzi</a>
+    <a href="#contatti" @click="mobileMenuOpen = false" class="inline-block text-center bg-brand-primary text-brand-bg font-sans text-sm font-bold uppercase tracking-wider py-3 rounded hover:bg-brand-accent transition-colors">
+      Prenota un Trattamento
+    </a>
+  </div>
+
+  <!-- CONTAINER GENERALE CON LAYOUT SPLIT (Ispirato a russoroberto.it) -->
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[28%_72%] xl:grid-cols-[25%_75%]">
+    
+    <!-- SIDEBAR STICKY (Solo desktop) -->
+    <aside class="hidden lg:flex flex-col justify-between fixed top-0 left-0 w-[28%] xl:w-[25%] h-screen bg-brand-bg border-r border-brand-border p-8 xl:p-10 z-30">
+      
+      <!-- Logo Ufficiale in testa -->
+      <div>
+        <a href="#inizio" class="block group focus:outline-none">
+          <img src="logo.svg" 
+               alt="Elisa Magni - Operatrice Shiatsu – Massaggiatrice Olistica" 
+               class="w-36 xl:w-44 h-auto transition-transform duration-300 group-hover:scale-[1.02]">
+        </a>
+        <p class="text-[8.5px] xl:text-[9.5px] uppercase tracking-[0.06em] xl:tracking-[0.1em] font-bold text-brand-accent mt-3 pl-0.5 whitespace-nowrap">Operatrice Shiatsu – Massaggiatrice Olistica</p>
+      </div>
+
+      <!-- Navigazione Verticale (Scrollspy) -->
+      <nav class="flex flex-col space-y-6 font-serif text-lg my-auto">
+        <a href="#chi-sono" 
+           :class="activeSection === 'chi-sono' ? 'translate-x-2 font-medium opacity-100' : 'opacity-60 hover:opacity-100 hover:translate-x-2'" 
+           class="transition-all duration-300 flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-primary transition-opacity" :class="activeSection === 'chi-sono' ? 'opacity-100' : 'opacity-0'"></span>
+          Chi Sono
+        </a>
+        <a href="#trattamenti" 
+           :class="activeSection === 'trattamenti' ? 'translate-x-2 font-medium opacity-100' : 'opacity-60 hover:opacity-100 hover:translate-x-2'" 
+           class="transition-all duration-300 flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-primary transition-opacity" :class="activeSection === 'trattamenti' ? 'opacity-100' : 'opacity-0'"></span>
+          Trattamenti
+        </a>
+        <a href="#filosofia" 
+           :class="activeSection === 'filosofia' ? 'translate-x-2 font-medium opacity-100' : 'opacity-60 hover:opacity-100 hover:translate-x-2'" 
+           class="transition-all duration-300 flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-primary transition-opacity" :class="activeSection === 'filosofia' ? 'opacity-100' : 'opacity-0'"></span>
+          La Filosofia
+        </a>
+        <a href="#contatti" 
+           :class="activeSection === 'contatti' ? 'translate-x-2 font-medium opacity-100' : 'opacity-60 hover:opacity-100 hover:translate-x-2'" 
+           class="transition-all duration-300 flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-primary transition-opacity" :class="activeSection === 'contatti' ? 'opacity-100' : 'opacity-0'"></span>
+          Contatti
+        </a>
+        <a href="#prezzi"
+           :class="activeSection === 'prezzi' ? 'translate-x-2 font-medium opacity-100' : 'opacity-60 hover:opacity-100 hover:translate-x-2'"
+           class="transition-all duration-300 flex items-center gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-primary transition-opacity" :class="activeSection === 'prezzi' ? 'opacity-100' : 'opacity-0'"></span>
+          Prezzi
+        </a>
+      </nav>
+
+      <!-- Footer Sidebar -->
+      <div class="space-y-4">
+        <hr class="border-brand-border">
+        <a href="#chi-sono" class="flex items-center gap-3 group">
+          <span class="block w-10 h-10 rounded-full overflow-hidden border border-brand-border group-hover:ring-2 ring-brand-primary/40 transition-all shrink-0">
+            <img src="elisa-profilo.jpg"
+                 alt="Elisa Magni"
+                 class="w-full h-full object-cover"
+                 style="object-position: center top; transform: scale(1.5); transform-origin: 50% 40%;">
+          </span>
+          <div class="leading-tight">
+            <p class="text-xs font-semibold text-brand-primary group-hover:text-brand-accent transition-colors">Elisa Magni</p>
+            <p class="text-[9.5px] text-brand-darkMuted whitespace-nowrap">Operatrice Shiatsu – Massaggiatrice Olistica</p>
+          </div>
+        </a>
+        <a href="#contatti" class="block text-center border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-brand-bg transition-colors duration-300 font-sans text-xs font-bold uppercase tracking-wider py-3 rounded">
+          Prenota un Trattamento
+        </a>
+      </div>
+    </aside>
+
+    <!-- COLONNA CONTENUTI (Scrollabile, occupa la destra su desktop) -->
+    <main id="inizio" class="lg:col-start-2 px-6 py-8 md:px-12 md:py-14 lg:px-20 lg:py-16 max-w-5xl space-y-16 md:space-y-24">
+
+      <!-- SECTION HERO: Introduzione Elegante -->
+      <section class="flex flex-col justify-center space-y-6 pt-2 pb-2 md:pt-4 md:pb-4" data-aos="fade-up">
+        
+        <div class="flex items-center gap-2.5">
+          <img src="logo-symbol.svg" alt="" class="w-6 h-6 opacity-75 shrink-0" aria-hidden="true">
+          <span class="text-xs md:text-sm uppercase tracking-[0.25em] font-semibold text-brand-accent">Spazio di Ascolto e Benessere</span>
+        </div>
+        
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight leading-tight">
+          I benefici del contatto
+        </h1>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="#trattamenti" class="bg-brand-primary text-brand-bg hover:bg-brand-accent px-8 py-3.5 rounded text-sm font-semibold tracking-wider uppercase transition-colors duration-300 shadow-md">
+            Esplora i Trattamenti
+          </a>
+          <a href="#chi-sono" class="border border-brand-primary/40 hover:border-brand-primary px-8 py-3.5 rounded text-sm font-semibold tracking-wider uppercase transition-colors duration-300">
+            Chi Sono
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION CHI SONO: Biografia & Obiettivo (Testo integrale PDF) -->
+      <section id="chi-sono" class="space-y-12 scroll-mt-24" data-aos="fade-up">
+        <div class="flex items-center gap-4">
+          <h2 class="font-serif text-3xl md:text-4xl font-light tracking-wide">Chi Sono</h2>
+          <div class="flex-grow h-[1px] bg-brand-border"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr] gap-8 md:gap-12 items-start">
+          
+          <!-- Fotografia di Elisa -->
+          <div class="relative bg-brand-light border border-brand-border rounded-2xl overflow-hidden aspect-[4/5] shadow-md group">
+            <img src="elisa-profilo.jpg"
+                 alt="Elisa Magni - Operatrice Shiatsu – Massaggiatrice Olistica"
+                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                 style="object-position: center 30%;">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-primary/30 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-brand-bg/95 backdrop-blur-md px-4 py-2.5 sm:py-3 rounded-xl border border-brand-border/60 shadow-sm">
+              <p class="font-serif text-base sm:text-lg font-medium text-brand-primary leading-tight">Elisa Magni</p>
+              <p class="text-[9.5px] sm:text-[10.5px] uppercase tracking-wider text-brand-accent font-semibold whitespace-nowrap mt-0.5">Operatrice Shiatsu – Massaggiatrice Olistica</p>
+            </div>
+          </div>
+
+          <!-- Contenuto testuale Chi Sono -->
+          <div class="space-y-6 text-brand-darkMuted font-light leading-relaxed">
+            
+            <h3 class="font-serif text-2xl text-brand-primary font-medium italic">Mi chiamo Elisa e sono una massaggiatrice professionista</h3>
+            
+
+            <p>Il primo massaggio che ho ricevuto ha segnato una svolta nella mia vita: è stato proprio il beneficio di quel tocco a convincermi a fare di questa pratica il mio lavoro.</p>
+<p>La mia formazione integra diverse tecniche di massaggio orientate alla mobilità, all’elasticità e alla libertà di movimento, lavorando su tensioni e rigidità muscolari e sostenendo la mobilità articolare con lo stretching passivo. A questo si aggiungono trattamenti drenanti e linfodrenanti, che favoriscono la circolazione sanguigna e linfatica, e trattamenti delicati mirati al rilassamento e alla distensione.</p>
+<p>La specializzazione in Shiatsu ha arricchito il mio modo di lavorare, permettendomi di avere una visione globale della persona e di prestare maggiore attenzione al legame tra corpo, mente ed emozioni.</p>
+
+            <!-- Box Obiettivo -->
+            
+            <div class="bg-brand-light p-6 rounded-xl border border-brand-border/60 space-y-3 mt-4">
+              
+              <h4 class="font-serif text-base text-brand-primary font-bold not-italic tracking-wider uppercase">Il mio obiettivo</h4>
+              
+              <p class="italic text-brand-primary font-serif text-lg leading-relaxed">
+                &quot;Non esiste un trattamento uguale per tutti: ogni corpo ha la propria storia, le proprie esigenze e il proprio modo di esprimersi. Il mio obiettivo è costruire percorsi di accoglienza del sé più profondo, basati sulle esigenze individuali.&quot;
+              </p>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION TRATTAMENTI: Tutti i Massaggi del PDF -->
+      <section id="trattamenti" class="space-y-12 scroll-mt-24" x-data="{ activeFilter: 'tutti' }">
+        <div class="flex items-center gap-4">
+          <h2 class="font-serif text-3xl md:text-4xl font-light tracking-wide">I Trattamenti</h2>
+          <div class="flex-grow h-[1px] bg-brand-border"></div>
+        </div>
+
+        <!-- BOX DI ASCOLTO E ORIENTAMENTO AL TRATTAMENTO -->
+        <div class="bg-brand-light/90 border border-brand-border rounded-2xl p-6 md:p-8 space-y-4 shadow-sm" data-aos="fade-up">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-brand-primary/10 text-brand-primary shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-serif text-2xl font-medium text-brand-primary">Di cosa ha bisogno il tuo corpo?</h3>
+              
+              <p class="text-xs text-brand-darkMuted">Descrivi come ti senti o le tensioni che desideri sciogliere: ti mostrerò il trattamento più indicato.</p>
+              
+            </div>
+          </div>
+
+          <form @submit.prevent="findBestMassage" class="relative">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" 
+                     x-model="searchQuery"
+                     placeholder="Es: 'Ho accumulato molta tensione su spalle e collo lavorando al computer'..."
+                     class="flex-grow bg-brand-bg border border-brand-border focus:border-brand-primary px-4 py-3 rounded-xl text-sm transition-colors duration-300 placeholder:text-brand-darkMuted/60">
+              <button type="submit" 
+                      :disabled="searchLoading || !searchQuery.trim()"
+                      class="bg-brand-primary text-brand-bg hover:bg-brand-accent disabled:opacity-50 px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors duration-300 flex items-center justify-center gap-2 whitespace-nowrap shadow-sm">
+                <span x-show="searchLoading" class="animate-spin inline-block w-3.5 h-3.5 border-2 border-brand-bg border-t-transparent rounded-full" style="display: none;"></span>
+                <span x-text="searchLoading ? 'Un momento...' : 'Scopri il percorso'"></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Suggerimenti rapidi -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[11px] font-semibold text-brand-accent/80 uppercase tracking-wider mr-1">Esempi comuni:</span>
+            <button @click="searchQuery = 'Ho molta tensione su collo, spalle e mandibola da stress e postura sedentaria'; findBestMassage()" 
+                    class="text-xs bg-brand-bg/80 hover:bg-brand-primary hover:text-brand-bg border border-brand-border/70 px-2.5 py-1 rounded-md text-brand-darkMuted transition-colors">
+              Tensione collo & spalle
+            </button>
+            <button @click="searchQuery = 'Sento le gambe pesanti e gonfie con il caldo'; findBestMassage()" 
+                    class="text-xs bg-brand-bg/80 hover:bg-brand-primary hover:text-brand-bg border border-brand-border/70 px-2.5 py-1 rounded-md text-brand-darkMuted transition-colors">
+              Gambe pesanti e gonfiore
+            </button>
+            <button @click="searchQuery = 'Periodo di forte stress, ansia e difficoltà a dormire bene'; findBestMassage()" 
+                    class="text-xs bg-brand-bg/80 hover:bg-brand-primary hover:text-brand-bg border border-brand-border/70 px-2.5 py-1 rounded-md text-brand-darkMuted transition-colors">
+              Stress, ansia e sonno
+            </button>
+            <button @click="searchQuery = 'Ho una gara sportiva e voglio preparare la muscolatura'; findBestMassage()" 
+                    class="text-xs bg-brand-bg/80 hover:bg-brand-primary hover:text-brand-bg border border-brand-border/70 px-2.5 py-1 rounded-md text-brand-darkMuted transition-colors">
+              Sport & performance
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtri di Categoria (Tutto su una singola riga, orizzontale) -->
+        <div class="flex items-center gap-2 md:gap-3 overflow-x-auto pb-1 flex-nowrap scrollbar-none" data-aos="fade-up">
+          <template x-for="cat in categories" :key="cat.id">
+            <button @click="activeFilter = cat.id"
+                    :class="activeFilter === cat.id ? 'bg-brand-primary text-brand-bg shadow-sm' : 'bg-brand-light text-brand-primary hover:bg-brand-primary/10 border border-brand-border'"
+                    class="px-4 md:px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap shrink-0 transition-all duration-300"
+                    x-text="cat.name">
+            </button>
+          </template>
+        </div>
+
+        
+        <!-- Box Metodologico: Massaggio Svedese (dal PDF) -->
+        <div class="bg-brand-light/70 p-6 md:p-8 rounded-2xl border border-brand-border" data-aos="fade-up">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+            <h3 class="font-serif text-2xl font-semibold text-brand-primary">Massaggio Svedese (Tecnica Fondamentale)</h3>
+          </div>
+          <p class="text-brand-darkMuted font-light text-sm md:text-base leading-relaxed">
+            Questa tecnica include varie manovre, come <strong>lo sfioramento, la frizione, l’impastamento, la percussione e la vibrazione</strong>, attraverso la quale è possibile eseguire diverse tipologie di massaggio che hanno obiettivi differenti (come il massaggio rilassante, il massaggio decontratturante, il massaggio drenante, il massaggio sportivo e il massaggio plantare).
+          </p>
+        </div>
+        
+
+        <!-- Griglia degli 8 Trattamenti Estratti dal PDF -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <template x-for="item in filteredTreatments(activeFilter)" :key="item.id">
+            <div class="bg-brand-light border border-brand-border hover:border-brand-primary/40 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300" 
+                 data-aos="fade-up">
+              <div class="space-y-4">
+                <div class="flex justify-between items-start gap-4">
+                  <h3 class="font-serif text-2xl font-medium tracking-wide text-brand-primary" x-text="item.title"></h3>
+                </div>
+                <p class="text-xs italic text-brand-accent tracking-wide" x-text="item.tagline"></p>
+                <p class="text-sm font-light text-brand-darkMuted leading-relaxed line-clamp-3" x-text="item.shortDesc"></p>
+              </div>
+
+              <div class="pt-6 mt-4 border-t border-brand-border/40 flex justify-between items-center">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-brand-accent/70" x-text="getCategoryName(item.category)"></span>
+                <button @click="openDetails(item)"
+                        class="text-xs font-bold uppercase tracking-wider text-brand-primary hover:text-brand-accent flex items-center gap-1.5 transition-colors group">
+                  Leggi scheda completa
+                  <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+      </section>
+
+      <!-- SECTION FILOSOFIA: Fedele ai concetti del PDF -->
+      <section id="filosofia" class="space-y-12 scroll-mt-24" data-aos="fade-up">
+        <div class="flex items-center gap-4">
+          <h2 class="font-serif text-3xl md:text-4xl font-light tracking-wide">La Filosofia</h2>
+          <div class="flex-grow h-[1px] bg-brand-border"></div>
+        </div>
+
+        <div class="bg-brand-light border border-brand-border rounded-2xl p-8 md:p-12 space-y-8 relative overflow-hidden">
+          <div class="absolute right-0 bottom-0 opacity-[0.06] pointer-events-none translate-x-10 translate-y-10">
+            <img src="logo-symbol.svg" alt="" class="w-80 h-80 object-contain" aria-hidden="true">
+          </div>
+
+          <div class="max-w-3xl space-y-6 font-light text-brand-darkMuted leading-relaxed relative z-10">
+            
+            <h3 class="font-serif text-3xl text-brand-primary italic">La persona nella sua globalità</h3>
+            
+            
+            <div class="space-y-6 text-base md:text-lg">
+              <p>Immersi nel caos della quotidianità, capita di perdere il contatto con il nostro centro e con il respiro. Tornare a percepire il corpo è il modo più immediato per ricordarci chi siamo.</p>
+<p>Con la mia pratica desidero offrire uno spazio in cui sia possibile riavvicinarsi a sé stessi in modo consapevole.</p>
+            </div>
+
+            <!-- Citazione Centrale -->
+            
+            <blockquote class="border-l-2 border-brand-primary pl-6 py-2 italic font-serif text-xl text-brand-primary mt-8">
+              &quot;L’ascolto profondo e la continuità del contatto favoriscono una maggiore percezione del corpo, permettendo di portare attenzione al respiro, al tono muscolare, alla postura e alle tensioni che spesso rimangono sullo sfondo della nostra consapevolezza.&quot;
+            </blockquote>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION CONTATTI -->
+      <section id="contatti" class="space-y-12 scroll-mt-24" data-aos="fade-up">
+        <div class="flex items-center gap-4">
+          <h2 class="font-serif text-3xl md:text-4xl font-light tracking-wide">Contatti</h2>
+          <div class="flex-grow h-[1px] bg-brand-border"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-12 items-start">
+          
+          <!-- FORM DI CONTATTO -->
+          <div class="space-y-6" x-data="contactForm()" x-init="initForm()">
+            
+            <p class="text-brand-darkMuted font-light text-sm">
+              Desideri maggiori informazioni o vuoi richiedere la disponibilità per un percorso personalizzato? Compila il modulo sottostante, ti risponderò al più presto.
+            </p>
+            
+
+            <form @submit.prevent="submitForm" class="space-y-4">
+              <!-- Campo trappola anti-spam (invisibile alle persone, compilato solo dai bot) -->
+              <input type="text" name="_honey" x-model="formData._honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
+              <div>
+                <label for="name" class="block text-xs uppercase tracking-wider font-semibold text-brand-accent mb-1.5">Nome e Cognome *</label>
+                <input type="text" id="name" x-model="formData.name" required
+                       class="w-full bg-brand-light border border-brand-border focus:border-brand-primary px-4 py-3 rounded text-sm transition-colors duration-300">
+              </div>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="email" class="block text-xs uppercase tracking-wider font-semibold text-brand-accent mb-1.5">Email *</label>
+                  <input type="email" id="email" x-model="formData.email" required
+                         class="w-full bg-brand-light border border-brand-border focus:border-brand-primary px-4 py-3 rounded text-sm transition-colors duration-300">
+                </div>
+                <div>
+                  <label for="phone" class="block text-xs uppercase tracking-wider font-semibold text-brand-accent mb-1.5">Telefono</label>
+                  <input type="tel" id="phone" x-model="formData.phone"
+                         class="w-full bg-brand-light border border-brand-border focus:border-brand-primary px-4 py-3 rounded text-sm transition-colors duration-300">
+                </div>
+              </div>
+
+              <div>
+                <label for="massage" class="block text-xs uppercase tracking-wider font-semibold text-brand-accent mb-1.5">Trattamento di interesse</label>
+                <select id="massage" x-model="formData.massage"
+                        class="w-full bg-brand-light border border-brand-border focus:border-brand-primary px-4 py-3 rounded text-sm text-brand-primary transition-colors duration-300">
+                  <option value="">Seleziona un trattamento (opzionale)</option>
+                  <template x-for="t in treatments" :key="t.id">
+                    <option :value="t.id" x-text="t.title"></option>
+                  </template>
+                  <option value="percorso-benessere">Percorso Benessere (2 ore)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs uppercase tracking-wider font-semibold text-brand-accent mb-1.5">Messaggio *</label>
+                <textarea id="message" x-model="formData.message" rows="5" required
+                          placeholder="Scrivimi le tue necessità, orari preferiti o particolari esigenze..."
+                          class="w-full bg-brand-light border border-brand-border focus:border-brand-primary px-4 py-3 rounded text-sm transition-colors duration-300"></textarea>
+              </div>
+
+              <!-- Messaggi di Stato del Form -->
+              <div x-show="submitStatus === 'success'" class="p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-sm rounded" style="display: none;">
+                Si sta aprendo il tuo programma di posta con il messaggio già pronto: premi «Invia» per spedirlo. Se non si apre, scrivimi a elisa.magni@operatricedelbenessere.com o chiamami al +39 345 434 5160.
+              </div>
+              <div x-show="submitStatus === 'error'" class="p-4 bg-rose-500/10 border border-rose-500/20 text-rose-800 text-sm rounded" style="display: none;">
+                Non è stato possibile inviare il messaggio. Riprova tra qualche minuto oppure scrivimi a elisa.magni@operatricedelbenessere.com o chiamami al +39 345 434 5160.
+              </div>
+
+              <button type="submit" :disabled="loading"
+                      class="w-full bg-brand-primary text-brand-bg hover:bg-brand-accent disabled:opacity-50 py-3.5 rounded text-sm font-bold uppercase tracking-wider transition-colors duration-300 flex justify-center items-center gap-2">
+                <span x-show="loading" class="animate-spin inline-block w-4 h-4 border-2 border-brand-bg border-t-transparent rounded-full" style="display: none;"></span>
+                <span x-text="loading ? 'Invio in corso...' : 'Invia Richiesta'"></span>
+              </button>
+            </form>
+          </div>
+
+          <!-- DETTAGLI DI CONTATTO / INDIRIZZO -->
+          <div class="space-y-8 bg-brand-light p-8 rounded-2xl border border-brand-border md:mt-12">
+            
+            <div>
+              
+              <h3 class="font-serif text-2xl font-medium mb-4">Lo Studio</h3>
+              
+              <p class="text-sm font-light text-brand-darkMuted leading-relaxed">
+                Ricevo su appuntamento in uno spazio sicuro, accogliente e riservato, dove potersi sentire liberi di essere sé stessi.
+              </p>
+            </div>
+            
+
+            <div class="space-y-4 text-sm font-light">
+              
+              <div class="flex items-start gap-4">
+                <svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <div>
+                  <p class="font-semibold text-brand-primary">Indirizzo</p>
+                  <p class="text-brand-darkMuted">Studio Sette - Via dei Quartieri 12</p>
+                </div>
+              </div>
+              
+
+              <div class="flex items-start gap-4">
+                <svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <div>
+                  <p class="font-semibold text-brand-primary">Email</p>
+                  <a href="mailto:elisa.magni@operatricedelbenessere.com" class="text-brand-darkMuted hover:text-brand-primary transition-colors break-words">elisa.magni<wbr>@operatricedelbenessere.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                <div>
+                  <p class="font-semibold text-brand-primary">Telefono</p>
+                  <a href="tel:+393454345160" class="text-brand-darkMuted hover:text-brand-primary transition-colors">+39 345 434 5160</a>
+                </div>
+              </div>
+            </div>
+
+            
+            <div class="pt-6 border-t border-brand-border/40">
+              
+              <p class="text-xs text-brand-accent font-semibold uppercase tracking-wider mb-2">Trattamenti Personalizzati</p>
+              
+              <p class="text-xs text-brand-darkMuted leading-relaxed">
+                Ogni seduta viene concordata individualmente in base agli obiettivi di benessere e alle caratteristiche specifiche della persona.
+              </p>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION PREZZI: Listino (dal documento) -->
+      <section id="prezzi" class="space-y-12 scroll-mt-24" data-aos="fade-up">
+        <div class="flex items-center gap-4">
+          <h2 class="font-serif text-3xl md:text-4xl font-light tracking-wide">Listino Prezzi</h2>
+          <div class="flex-grow h-[1px] bg-brand-border"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] gap-6 items-stretch">
+
+          
+          <!-- Massaggi singoli -->
+          <div class="flex flex-col gap-6">
+            
+            <div class="flex-1 bg-brand-light border border-brand-border rounded-2xl p-6 md:p-8 flex items-center justify-between gap-6 shadow-sm">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-brand-accent">Massaggio</p>
+                <p class="font-serif text-2xl md:text-3xl font-medium text-brand-primary mt-1">1 ora</p>
+              </div>
+              <p class="font-serif text-4xl md:text-5xl font-light text-brand-primary whitespace-nowrap">60 €</p>
+            </div>
+            
+            <div class="flex-1 bg-brand-light border border-brand-border rounded-2xl p-6 md:p-8 flex items-center justify-between gap-6 shadow-sm">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-brand-accent">Massaggio</p>
+                <p class="font-serif text-2xl md:text-3xl font-medium text-brand-primary mt-1">1 ora e ½</p>
+              </div>
+              <p class="font-serif text-4xl md:text-5xl font-light text-brand-primary whitespace-nowrap">85 €</p>
+            </div>
+            
+          </div>
+          
+
+          
+          <!-- Percorso in evidenza -->
+          <div class="relative bg-brand-primary text-brand-bg rounded-2xl p-6 md:p-8 shadow-md overflow-hidden flex flex-col">
+            <div class="absolute -right-10 -bottom-10 opacity-[0.08] pointer-events-none">
+              <img src="logo-symbol.svg" alt="" class="w-56 h-56 object-contain invert" aria-hidden="true">
+            </div>
+
+            <div class="relative flex items-start justify-between gap-6">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-brand-bg/70">Percorso Benessere</p>
+                <p class="font-serif text-2xl md:text-3xl font-medium mt-1">2 ore</p>
+              </div>
+              <p class="font-serif text-4xl md:text-5xl font-light whitespace-nowrap">100 €</p>
+            </div>
+
+            
+            <div class="relative mt-6 pt-6 border-t border-brand-bg/15 space-y-3">
+              <p class="text-sm font-light text-brand-bg/80">Il percorso benessere consiste in:</p>
+              <ul class="space-y-2.5 text-sm">
+                
+                <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-bg/70 shrink-0"></span>Pediluvio di 20 minuti</li>
+                
+                <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-bg/70 shrink-0"></span>Massaggio plantare</li>
+                
+                <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-bg/70 shrink-0"></span>Esercizi di respirazione</li>
+                
+                <li class="flex items-start gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-bg/70 shrink-0"></span>Massaggio total body con oli essenziali</li>
+                
+              </ul>
+            </div>
+            
+          </div>
+          
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-brand-light/70 border border-brand-border rounded-2xl p-6">
+          
+          <p class="text-sm font-light text-brand-darkMuted">Per informazioni o per prenotare il tuo trattamento, contattami.</p>
+          
+          <div class="flex flex-wrap gap-3">
+            <a href="tel:+393454345160" class="border border-brand-primary/40 hover:border-brand-primary px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider transition-colors duration-300 whitespace-nowrap">
+              +39 345 434 5160
+            </a>
+            <a href="#contatti" class="bg-brand-primary text-brand-bg hover:bg-brand-accent px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider transition-colors duration-300 whitespace-nowrap">
+              Prenota un Trattamento
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER MOBILE -->
+      <footer class="lg:hidden text-center py-10 border-t border-brand-border space-y-4 flex flex-col items-center">
+        <img src="logo.svg" alt="Elisa Magni" class="w-28 h-auto opacity-90">
+        
+        <p class="text-xs text-brand-darkMuted">
+          © 2026 Elisa Magni. Operatrice Shiatsu – Massaggiatrice Olistica.
+        </p>
+        
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- MODALE DETTAGLIATO TRATTAMENTO (Slide in) -->
+  <div x-show="detailOpen" 
+       class="fixed inset-0 z-50 flex justify-end overflow-hidden" 
+       aria-labelledby="modal-title" 
+       role="dialog" 
+       aria-modal="true"
+       style="display: none;">
+    
+    <!-- Sfondo oscurante con transizione -->
+    <div x-show="detailOpen"
+         x-transition:enter="transition-opacity ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition-opacity ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         @click="closeDetails()"
+         class="absolute inset-0 bg-brand-primary/45 backdrop-blur-sm transition-opacity" 
+         aria-hidden="true"></div>
+
+    <!-- Pannello scorrevole dal lato destro (su desktop) o dal basso (su mobile) -->
+    <div x-show="detailOpen"
+         x-transition:enter="transition ease-out duration-300 transform"
+         x-transition:enter-start="translate-x-full lg:translate-x-full translate-y-full lg:translate-y-0"
+         x-transition:enter-end="translate-x-0 translate-y-0"
+         x-transition:leave="transition ease-in duration-200 transform"
+         x-transition:leave-start="translate-x-0 translate-y-0"
+         x-transition:leave-end="translate-x-full lg:translate-x-full translate-y-full lg:translate-y-0"
+         class="relative w-full max-w-2xl bg-brand-bg border-l border-brand-border shadow-2xl flex flex-col h-full z-10">
+      
+      <!-- Testata Modale -->
+      <div class="px-6 py-5 border-b border-brand-border flex items-center justify-between sticky top-0 bg-brand-bg z-10">
+        <div>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-brand-accent/70" x-text="getCategoryName(selectedMassage.category)"></span>
+          <h2 id="modal-title" class="font-serif text-3xl font-medium tracking-wide text-brand-primary mt-1" x-text="selectedMassage.title"></h2>
+        </div>
+        <button @click="closeDetails()" class="p-2 -mr-2 text-brand-primary hover:text-brand-accent focus:outline-none" aria-label="Chiudi finestra">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Contenuto scrollabile del Modale (Testo fedele al 100% al PDF) -->
+      <div class="p-6 md:p-10 flex-grow overflow-y-auto space-y-8">
+        
+        <!-- Consiglio personalizzato (se aperto tramite la ricerca guidata) -->
+        <template x-if="recommendationMotivation">
+          <div class="p-4 bg-brand-light border-l-2 border-brand-primary rounded-r-xl space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-primary block">Consiglio per le tue esigenze:</span>
+            <p class="text-sm italic text-brand-darkMuted" x-text="recommendationMotivation"></p>
+          </div>
+        </template>
+
+        <!-- Descrizione Principale dal PDF -->
+        <div class="font-light text-brand-darkMuted leading-relaxed space-y-4 text-base" x-html="selectedMassage.fullDesc"></div>
+
+        <!-- Sezione Fasi (es. Massaggio Sportivo) -->
+        <template x-if="selectedMassage.phases">
+          <div class="space-y-6 pt-6 border-t border-brand-border/40">
+            <h3 class="font-serif text-2xl text-brand-primary" x-text="selectedMassage.phasesTitle"></h3>
+
+            <div class="space-y-4 font-light text-sm text-brand-darkMuted">
+              <template x-for="phase in selectedMassage.phases" :key="phase.title">
+                <div class="p-4 bg-brand-light border border-brand-border/60 rounded-xl space-y-1">
+                  <p class="font-serif text-base font-semibold text-brand-primary" x-text="phase.title"></p>
+                  <p x-text="phase.text"></p>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- Footer Modale / CTA Prenotazione -->
+      <div class="p-6 border-t border-brand-border bg-brand-light flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sticky bottom-0">
+        <a href="#contatti" @click="closeDetails()"
+           class="flex-grow text-center bg-brand-primary text-brand-bg hover:bg-brand-accent px-6 py-3 rounded text-xs font-bold uppercase tracking-wider transition-colors duration-300">
+          Richiedi Informazioni o Appuntamento
+        </a>
+        <a href="#prezzi" @click="closeDetails()"
+           class="text-center border border-brand-primary/40 hover:border-brand-primary text-brand-primary px-6 py-3 rounded text-xs font-bold uppercase tracking-wider transition-colors duration-300 whitespace-nowrap">
+          Vedi i Prezzi
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT DEI DATI DEI TRATTAMENTI (100% Fedele al PDF) -->
+  <script>
+    function massageApp() {
+      return {
+        mobileMenuOpen: false,
+        detailOpen: false,
+        selectedMassage: {},
+        activeSection: 'chi-sono',
+        
+        // Stato per l'orientamento al trattamento
+        searchQuery: '',
+        searchLoading: false,
+        recommendationMotivation: '',
+
+        categories: [
+  {
+    "id": "tutti",
+    "name": "Tutti"
+  },
+  {
+    "id": "svedese-derivati",
+    "name": "Tecnica Svedese"
+  },
+  {
+    "id": "drenanti",
+    "name": "Circolatori \u0026 Drenanti"
+  },
+  {
+    "id": "olistici",
+    "name": "Shiatsu \u0026 Californiano"
+  }
+],
+
+        // Schede dei trattamenti: si modificano dalla pagina /admin (data/content.json)
+        treatments: [
+  {
+    "id": "rilassante",
+    "title": "Massaggio Rilassante Svedese",
+    "tagline": "Per favorire il rilassamento e il benessere psicofisico",
+    "category": "svedese-derivati",
+    "shortDesc": "Manovre tipiche del massaggio svedese, eseguite con un ritmo lento, fluido e armonioso e una pressione moderata, adattata alle esigenze della persona.",
+    "fullDesc": "\u003cp\u003eQuesto massaggio è pensato per favorire il rilassamento e il benessere psicofisico. Utilizza manovre tipiche del massaggio svedese, eseguite con un ritmo generalmente lento, fluido e armonioso e una pressione moderata, adattata alle esigenze della persona. Durante il trattamento, chi lo riceve può sperimentare una piacevole sensazione di calma e distensione, accompagnata talvolta da un respiro più lento e regolare.\u003c/p\u003e\n\u003cp\u003eÈ un\u0026#x27;esperienza dedicata a chi desidera rallentare i ritmi quotidiani e ritagliarsi un momento di tranquillità. Può essere particolarmente piacevole nei periodi di stress, affaticamento mentale e tensione muscolare, contribuendo a favorire una sensazione di benessere e leggerezza.\u003c/p\u003e\n\u003cp\u003eLe evidenze scientifiche suggeriscono che il massaggio può contribuire alla riduzione dello stress percepito e dell\u0026#x27;ansia momentanea. Alcuni studi indicano anche possibili benefici sulla qualità del sonno, sebbene i risultati varino in base alle persone, alle tecniche utilizzate e alle condizioni considerate.\u003c/p\u003e\n\u003cp\u003eAttraverso manovre dolci e avvolgenti, il trattamento può favorire una temporanea riduzione della tensione muscolare e una maggiore percezione di comfort corporeo. Il contatto manuale e il contesto rilassante possono inoltre accompagnarsi a cambiamenti nella frequenza cardiaca e nell\u0026#x27;attività del sistema nervoso autonomo, compatibili con uno stato di rilassamento. Questi effetti, tuttavia, non sono uguali per tutti e non implicano necessariamente l\u0026#x27;attivazione di uno specifico meccanismo fisiologico.\u003c/p\u003e\n\u003cp\u003eRicevere un massaggio con regolarità può rappresentare un\u0026#x27;occasione per dedicare attenzione al proprio benessere e ritagliarsi momenti di pausa dalla quotidianità. Può inserirsi in uno stile di vita orientato alla gestione dello stress, insieme ad altre abitudini favorevoli al riposo e all\u0026#x27;equilibrio personale, senza sostituire eventuali interventi sanitari quando necessari.\u003c/p\u003e\n\u003cp\u003eUn\u0026#x27;esperienza dedicata a chi desidera rallentare, ritrovare una piacevole sensazione di serenità e prendersi cura del proprio benessere in modo consapevole.\u003c/p\u003e"
+  },
+  {
+    "id": "decontratturante",
+    "title": "Massaggio Decontratturante",
+    "tagline": "Se preferisci un massaggio più forte, questo è quello che fa per te",
+    "category": "svedese-derivati",
+    "shortDesc": "Manovre più intense per sciogliere le tensioni e ridare mobilità ed elasticità. Adatto a chi pratica sport intenso e a chi accumula tensioni da stress o da postura scorretta.",
+    "fullDesc": "\u003cp\u003eIl massaggio decontratturante è caratterizzato da manovre più intense, si svolge con le manovre del massaggio svedese con l\u0026#x27;ausilio dell\u0026#x27;olio vettore ed eventualmente l\u0026#x27;aggiunta di oli essenziali. Se preferisci un massaggio più forte questo è quello che fa per te.\u003c/p\u003e\n\u003cp\u003eL\u0026#x27;obiettivo di questo trattamento è sciogliere le tensioni e ridare mobilità ed elasticità, adatto per chi pratica sport intenso e per chi accumula tensioni da stress o da postura scorretta; favorisce inoltre il miglioramento della circolazione sanguigna favorendo l\u0026#x27;ossigenazione dei tessuti.\u003c/p\u003e\n\u003cp\u003eSi concentra prevalentemente su una zona per seduta, ad esempio cervicale, lombare o arti inferiori, questo per non sovraccaricare l\u0026#x27;intero corpo essendo già di per sé un massaggio più forte rispetto al rilassante.\u003c/p\u003e"
+  },
+  {
+    "id": "californiano",
+    "title": "Massaggio Californiano",
+    "tagline": "Movimenti ampi e continui, una manualità fluida e avvolgente",
+    "category": "olistici",
+    "shortDesc": "Un trattamento rilassante che alterna sfioramenti, scivolamenti e pressioni delicate, con un tocco che accompagna il corpo nella sua globalità.",
+    "fullDesc": "\u003cp\u003eIl Massaggio Californiano è un trattamento rilassante che si distingue per i movimenti ampi e continui, caratterizzati da una manualità fluida e avvolgente.\u003c/p\u003e\n\u003cp\u003eLe manovre alternano sfioramenti, scivolamenti e pressioni delicate, con variazioni di ritmo e intensità adattate alle esigenze della persona.\u003c/p\u003e\n\u003cp\u003eCome il massaggio rilassante svedese, favorisce il rilassamento e può contribuire ad alleviare le tensioni quotidiane. La sua peculiarità risiede nella centralità di un tocco fluido e avvolgente, che accompagna il corpo nella sua globalità, privilegiando una percezione d\u0026#x27;insieme anziché concentrarsi prevalentemente sulle singole zone muscolari.\u003c/p\u003e\n\u003cp\u003eIl trattamento viene eseguito utilizzando un olio vettore, come l\u0026#x27;olio di mandorle dolci, di cocco o di sesamo, scelto in base alle caratteristiche della pelle e alle esigenze individuali. È inoltre possibile personalizzare l\u0026#x27;esperienza con l\u0026#x27;aggiunta di oli essenziali selezionati in base alle preferenze e alle necessità della persona, nel rispetto delle opportune precauzioni d\u0026#x27;uso.\u003c/p\u003e\n\u003cp\u003eÈ il trattamento ideale per chi desidera rallentare i ritmi quotidiani, lasciarsi andare e concedersi un momento di benessere, ascolto e cura di sé.\u003c/p\u003e"
+  },
+  {
+    "id": "plantare",
+    "title": "Massaggio Plantare",
+    "tagline": "Distensione muscolare e benessere per piedi e gambe",
+    "category": "svedese-derivati",
+    "shortDesc": "Dedicato al benessere dei piedi e della parte inferiore delle gambe, per alleviare le sensazioni di affaticamento e favorire il rilassamento muscolare.",
+    "fullDesc": "\u003cp\u003eIl Massaggio Plantare è un trattamento dedicato al benessere dei piedi e della parte inferiore delle gambe, pensato per alleviare le sensazioni di affaticamento e favorire il rilassamento muscolare.\u003c/p\u003e\n\u003cp\u003eIl trattamento combina sfioramenti e digitopressioni, adattati alle esigenze della persona, interessando la pianta e il dorso del piede, le dita, le caviglie e la muscolatura del polpaccio e della parte anteriore della gamba, in particolare del tibiale anteriore. Particolare attenzione è dedicata anche alla fascia plantare, importante per il sostegno dell\u0026#x27;arco del piede e la distribuzione dei carichi durante il movimento. Delicate mobilizzazioni articolari e tecniche di stretching del piede e della gamba completano il trattamento, favorendo la mobilità e una piacevole sensazione di scioltezza.\u003c/p\u003e\n\u003cp\u003eLe manualità stimolano la sensibilità dei tessuti e possono contribuire ad alleviare le tensioni e l\u0026#x27;affaticamento, favorendo il comfort muscolare e il benessere locale. Il massaggio può inoltre favorire il flusso sanguigno locale. Il lavoro sulla mobilità del piede e della caviglia può contribuire a migliorare la qualità del movimento e dell\u0026#x27;appoggio, elementi importanti per l\u0026#x27;equilibrio e la postura.\u003c/p\u003e\n\u003cp\u003eÈ indicato per chi trascorre molte ore in piedi o seduto, cammina a lungo o avverte stanchezza e tensione a piedi e gambe. Un momento dedicato alla cura di sé, per distendere le zone più affaticate e ritrovare una piacevole sensazione di benessere dopo le attività quotidiane.\u003c/p\u003e"
+  },
+  {
+    "id": "drenante",
+    "title": "Massaggio Drenante",
+    "tagline": "Una piacevole sensazione di leggerezza per le gambe e per tutto il corpo",
+    "category": "drenanti",
+    "shortDesc": "Combina le manovre del massaggio classico svedese con movimenti specifici volti a favorire la circolazione sanguigna e il drenaggio dei liquidi.",
+    "fullDesc": "\u003cp\u003eIl massaggio drenante svedese è una tecnica manuale che combina le manovre del massaggio classico svedese con movimenti specifici volti a favorire la circolazione sanguigna e il drenaggio dei liquidi. Attraverso manovre fluide, ritmiche e avvolgenti, come sfioramenti, frizioni e impastamenti delicati, aiuta ad alleviare la sensazione di pesantezza, donando alle gambe e al corpo una piacevole sensazione di leggerezza e benessere.\u003c/p\u003e\n\u003cp\u003eIl trattamento viene eseguito utilizzando oli da massaggio per facilitare lo scorrimento delle mani sulla pelle. All\u0026#x27;occorrenza, possono essere impiegati oli essenziali specifici, selezionati in base alle esigenze e alle preferenze della persona, per arricchire l\u0026#x27;esperienza con le loro caratteristiche aromatiche.\u003c/p\u003e\n\u003cp\u003eIdeale per chi desidera un trattamento rilassante e rigenerante, il massaggio drenante svedese aiuta a sciogliere le tensioni muscolari, favorire il rilassamento e ritrovare una piacevole sensazione di armonia e leggerezza in tutto il corpo.\u003c/p\u003e"
+  },
+  {
+    "id": "sportivo",
+    "title": "Massaggio Sportivo",
+    "tagline": "Mantenere il corpo in salute, migliorare il benessere muscolare e ottimizzare la performance fisica",
+    "category": "svedese-derivati",
+    "shortDesc": "Rivolto sia agli atleti agonisti sia a chi pratica attività fisica a livello amatoriale. Tecniche e intensità vengono personalizzate in base al momento dell'attività sportiva.",
+    "fullDesc": "\u003cp\u003eIl massaggio sportivo è un trattamento specifico rivolto sia agli atleti agonisti sia a chi pratica attività fisica a livello amatoriale con l\u0026#x27;obiettivo di mantenere il corpo in salute, migliorare il benessere muscolare e ottimizzare la performance fisica.\u003c/p\u003e\n\u003cp\u003eLe tecniche e l\u0026#x27;intensità vengono personalizzate in base al momento dell\u0026#x27;attività sportiva e alle esigenze individuali, poiché ogni momento richiede un approccio diverso.\u003c/p\u003e",
+    "phasesTitle": "Fasi del Trattamento Sportivo",
+    "phases": [
+      {
+        "title": "Pre gara (24-48 ore)",
+        "text": "L'obiettivo è preparare il corpo allo sforzo, migliorando l'elasticità dei tessuti e riducendo eventuali tensioni o contratture che potrebbero limitare il gesto atletico. Si utilizzano manovre a pressione moderata, calibrate in base alle condizioni della persona, per favorire il rilassamento della muscolatura senza affaticarla."
+      },
+      {
+        "title": "Post gara entro 24h",
+        "text": "Nelle prime ore successive allo sforzo fisico viene eseguito un massaggio delicato della durata indicativa di 20-30 minuti. L'obiettivo è favorire il rilassamento generale, stimolare il ritorno venoso e linfatico, ridurre la sensazione di affaticamento e sostenere i naturali processi fisiologici che seguono l'esercizio. In questa fase si preferiscono manovre leggere, poiché i tessuti sono ancora particolarmente sensibili allo stress appena sostenuto."
+      },
+      {
+        "title": "Post gara a distanza di 24-48 ore",
+        "text": "Trascorse le prime ore dopo l'attività, è possibile intervenire con tecniche più profonde e mirate. L'obiettivo è alleviare le tensioni residue, migliorare la mobilità dei tessuti, favorire il ripristino della funzionalità muscolare e contribuire alla prevenzione di sovraccarichi e compensi che potrebbero svilupparsi con la prosecuzione dell'attività sportiva."
+      }
+    ]
+  },
+  {
+    "id": "linfodrenante",
+    "title": "Trattamento Linfodrenante",
+    "tagline": "Una tecnica dolce e delicata che stimola il sistema linfatico",
+    "category": "drenanti",
+    "shortDesc": "Movimenti lenti, ritmici e superficiali, con pressioni leggere e mirate, per contrastare il ristagno dei liquidi e donare una piacevole sensazione di leggerezza.",
+    "fullDesc": "\u003cp\u003eIl massaggio linfodrenante è una tecnica manuale dolce e delicata che favorisce il naturale drenaggio dei liquidi attraverso la stimolazione del sistema linfatico. Grazie a movimenti lenti, ritmici e superficiali, eseguiti con pressioni leggere e mirate, aiuta a contrastare il ristagno dei liquidi, alleviare la sensazione di gonfiore e donare una piacevole sensazione di leggerezza.\u003c/p\u003e\n\u003cp\u003eIl trattamento può essere eseguito su diverse aree del corpo, in particolare gambe, addome e viso, ed è indicato per chi desidera ridurre la sensazione di pesantezza e migliorare il benessere generale. Può inoltre rappresentare un valido supporto nel percorso di recupero post-operatorio, previa autorizzazione medica.\u003c/p\u003e\n\u003cp\u003eOltre ai benefici sul drenaggio linfatico, i movimenti delicati e armoniosi favoriscono un profondo rilassamento, regalando una piacevole sensazione di equilibrio e benessere.\u003c/p\u003e\n\u003cp class=\"p-4 bg-brand-light border-l-2 border-brand-primary rounded-r-xl text-sm\"\u003e\u003cstrong class=\"font-semibold text-brand-primary\"\u003eControindicazioni:\u003c/strong\u003e il trattamento non è indicato in presenza di infezioni acute, trombosi venosa, scompenso cardiaco, insufficienza renale grave e altre condizioni cliniche che richiedono una valutazione medica preventiva. In caso di patologie oncologiche, è necessario il parere del medico curante.\u003c/p\u003e"
+  },
+  {
+    "id": "shiatsu",
+    "title": "Shiatsu metodo Masunaga",
+    "tagline": "Una disciplina manuale giapponese che mette in relazione corpo, mente ed emozioni",
+    "category": "olistici",
+    "shortDesc": "Non si basa sulla pressione muscolare ma sull'appoggio: un contatto stabile, presente e calibrato che nasce dall'Hara. A terra su futon o sul lettino, con abiti comodi.",
+    "fullDesc": "\u003cp\u003eLo Shiatsu secondo il metodo Masunaga è una disciplina manuale di origine giapponese che considera la persona nella sua globalità, mettendo in relazione corpo, mente ed emozioni.\u003c/p\u003e\n\u003cp\u003eIl trattamento si svolge tradizionalmente a terra, su un futon, con abiti comodi e leggeri, ma può essere eseguito anche sul lettino, adattandosi alle esigenze della persona.\u003c/p\u003e\n\u003cp\u003eA differenza delle tecniche di massaggio tradizionali, lo Shiatsu non si basa sulla pressione muscolare, ma sull\u0026#x27;appoggio: l\u0026#x27;operatore utilizza il peso naturale del proprio corpo, organizzato a partire dall\u0026#x27;Hara, il centro energetico e baricentro situato nella zona addominale. Il contatto è stabile, presente e calibrato, senza forzature.\u003c/p\u003e\n\u003cp\u003eIl metodo Masunaga prevede un lavoro lungo i meridiani energetici e su punti specifici chiamati Tsubo, attraverso i quali si sviluppa un ascolto profondo del corpo. Nella visione tradizionale orientale, i meridiani rappresentano percorsi energetici; possono essere messi in dialogo, in chiave contemporanea, con alcune strutture e connessioni del tessuto connettivo e delle catene fasciali, pur trattandosi di sistemi concettualmente differenti.\u003c/p\u003e\n\u003cp\u003eAttraverso pressioni statiche, appoggi mantenuti e stiramenti dolci, il trattamento mira a favorire il rilascio delle tensioni e a ritrovare una maggiore armonia corporea.\u003c/p\u003e\n\u003cp\u003eUna delle caratteristiche più interessanti dello Shiatsu è la qualità del contatto: anche quando appare leggero e delicato, può essere percepito in profondità. La stimolazione dei recettori sensoriali della pelle e dei tessuti contribuisce infatti a modulare le risposte del sistema nervoso e a favorire uno stato di rilassamento.\u003c/p\u003e\n\u003cp\u003eÈ un trattamento particolarmente indicato per chi desidera dedicarsi non soltanto al benessere fisico, ma anche a una dimensione più profonda di ascolto di sé, favorendo una sensazione di equilibrio, presenza e distensione mentale ed emotiva.\u003c/p\u003e"
+  }
+],
+
+        initApp() {
+          window.addEventListener('scroll', () => {
+            const sections = ['chi-sono', 'trattamenti', 'filosofia', 'contatti', 'prezzi'];
+            let current = 'chi-sono';
+
+            for (const sectionId of sections) {
+              const el = document.getElementById(sectionId);
+              if (el) {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= 160) {
+                  current = sectionId;
+                }
+              }
+            }
+            // A fondo pagina l'ultima sezione (Prezzi) potrebbe non raggiungere la soglia: attivala comunque
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+              current = sections[sections.length - 1];
+            }
+            this.activeSection = current;
+          });
+        },
+
+        filteredTreatments(filter) {
+          if (filter === 'tutti') {
+            return this.treatments;
+          }
+          return this.treatments.filter(t => t.category === filter);
+        },
+
+        getCategoryName(catId) {
+          const category = this.categories.find(c => c.id === catId);
+          return category ? category.name : catId;
+        },
+
+        openDetails(massage, motivation = null) {
+          this.selectedMassage = massage;
+          this.recommendationMotivation = motivation;
+          this.detailOpen = true;
+          document.body.style.overflow = 'hidden';
+        },
+
+        closeDetails() {
+          this.detailOpen = false;
+          this.recommendationMotivation = '';
+          document.body.style.overflow = '';
+        },
+
+        // Ricerca del trattamento più indicato in base alle parole dell'utente
+        findBestMassage() {
+          if (!this.searchQuery.trim()) return;
+          this.searchLoading = true;
+
+          const q = this.searchQuery.toLowerCase();
+
+          setTimeout(() => {
+            let matchedId = 'rilassante';
+            let motivation = 'Un massaggio pensato per favorire il rilassamento e il benessere psicofisico, con una pressione adattata alle tue esigenze.';
+
+            // DECONTRATTURANTE: tensioni localizzate, rigidità, postura, contratture
+            if (q.includes('collo') || q.includes('spall') || q.includes('mandibol') || q.includes('scrivan') || q.includes('nodo') || q.includes('contrattur') || q.includes('postur') || q.includes('lomb') || q.includes('schien') || q.includes('cervical') || q.includes('cefalea') || q.includes('rigid')) {
+              matchedId = 'decontratturante';
+              motivation = 'Manovre più intense per sciogliere le tensioni e ridare mobilità ed elasticità, indicato per chi accumula tensioni da stress o da postura scorretta.';
+            // SPORTIVO: attività fisica, gare, allenamento, recupero atletico
+            } else if (q.includes('sport') || q.includes('gara') || q.includes('allenament') || q.includes('atlet') || q.includes('prestazion') || q.includes('maraton') || q.includes('palestra') || q.includes('crossfit') || q.includes('recuper') || q.includes('agonist')) {
+              matchedId = 'sportivo';
+              motivation = 'Perfetto per accompagnare l\'attività fisica: tecniche e intensità vengono personalizzate in base al momento, prima o dopo la gara.';
+            // LINFODRENANTE: gonfiore, linfa, ritenzione, edema, post-operatorio
+            } else if (q.includes('gonfi') || q.includes('linf') || q.includes('ritenzion') || q.includes('edem') || q.includes('post-operat') || q.includes('traum') || q.includes('cellulite')) {
+              matchedId = 'linfodrenante';
+              motivation = 'Una tecnica dolce e delicata che favorisce il naturale drenaggio dei liquidi e allevia la sensazione di gonfiore. Leggi le controindicazioni in fondo alla scheda.';
+            // DRENANTE: gambe pesanti, circolazione, caldo
+            } else if (q.includes('gamb') || q.includes('pesant') || q.includes('caldo') || q.includes('circolazion') || q.includes('venos') || q.includes('sedut') || q.includes('in piedi')) {
+              matchedId = 'drenante';
+              motivation = 'Combina le manovre del massaggio svedese con movimenti che favoriscono la circolazione e il drenaggio dei liquidi, per alleviare la sensazione di pesantezza.';
+            // PLANTARE: piedi, pianta, caviglia, appoggio, cammino
+            } else if (q.includes('pied') || q.includes('piant') || q.includes('cavigl') || q.includes('appogg') || q.includes('cammin') || q.includes('tacchi') || q.includes('passo')) {
+              matchedId = 'plantare';
+              motivation = 'Dedicato a piedi e gambe, per alleviare l\'affaticamento e ritrovare una piacevole sensazione di scioltezza dopo le attività quotidiane.';
+            // SHIATSU: disciplina giapponese, appoggio, approccio globale, equilibrio
+            } else if (q.includes('shiatsu') || q.includes('hara') || q.includes('energet') || q.includes('futon') || q.includes('oriental') || q.includes('vestit') || q.includes('global') || q.includes('consapevolezz') || q.includes('olistic') || q.includes('equilibr') || q.includes('meridian')) {
+              matchedId = 'shiatsu';
+              motivation = 'Una disciplina giapponese che considera la persona nella sua globalità, mettendo in relazione corpo, mente ed emozioni attraverso l\'appoggio e l\'ascolto.';
+            // CALIFORNIANO: movimenti fluidi, rallentare, delicatezza
+            } else if (q.includes('californ') || q.includes('fluid') || q.includes('avvolgent') || q.includes('staccare') || q.includes('emotiv') || q.includes('delicat') || q.includes('lentezz') || q.includes('coccol')) {
+              matchedId = 'californiano';
+              motivation = 'Movimenti ampi, fluidi e avvolgenti per chi desidera rallentare i ritmi quotidiani, lasciarsi andare e concedersi un momento di cura di sé.';
+            // RILASSANTE SVEDESE: stress, ansia, sonno, affaticamento mentale
+            } else if (q.includes('stress') || q.includes('ansia') || q.includes('sonno') || q.includes('dormire') || q.includes('insonni') || q.includes('calma') || q.includes('ment') || q.includes('nerv') || q.includes('agita') || q.includes('teso') || q.includes('rilassar')) {
+              matchedId = 'rilassante';
+              motivation = 'Ritmo lento e pressione moderata per favorire calma e distensione: un momento di tranquillità nei periodi di stress e affaticamento mentale.';
+            }
+            // Se nessun match -> rilassante con motivazione di default (già impostata sopra)
+
+            // Se contiene muscol/dolor e non è già stato matchato prima, suggerisci il decontratturante
+            if (matchedId === 'rilassante' && (q.includes('muscol') || q.includes('dolor'))) {
+              matchedId = 'decontratturante';
+              motivation = 'Indicato per sciogliere le tensioni muscolari e ridare mobilità ed elasticità.';
+            }
+
+            // Se contiene cors/fatica in contesto sportivo generico
+            if (matchedId === 'rilassante' && (q.includes('cors') || q.includes('fatica'))) {
+              matchedId = 'sportivo';
+              motivation = 'Perfetto per accompagnare l\'attività fisica e sostenere il recupero.';
+            }
+
+            const targetMassage = this.treatments.find(t => t.id === matchedId);
+            this.searchLoading = false;
+
+            if (targetMassage) {
+              this.openDetails(targetMassage, motivation);
+            } else if (this.treatments.length) {
+              // il trattamento suggerito è stato tolto da /admin: si apre il primo dell'elenco
+              this.openDetails(this.treatments[0]);
+            }
+          }, 350);
+        }
+      }
+    }
+
+    // Gestore per il Form dei Contatti
+    function contactForm() {
+      return {
+        formData: {
+          name: '',
+          email: '',
+          phone: '',
+          massage: '',
+          message: '',
+          _honey: ''
+        },
+        loading: false,
+        submitStatus: null,
+
+        emptyForm() {
+          return { name: '', email: '', phone: '', massage: '', message: '', _honey: '' };
+        },
+
+        initForm() {
+          this.formData = this.emptyForm();
+          this.loading = false;
+          this.submitStatus = null;
+        },
+
+        submitForm() {
+          if (this.loading) return;
+          this.loading = true;
+          this.submitStatus = null;
+
+          // Nome leggibile del trattamento scelto (il select contiene l'id)
+          const select = document.getElementById('massage');
+          const massageLabel = select && select.value ? select.options[select.selectedIndex].text : '';
+
+          if (!window.handleContactForm) {
+            this.loading = false;
+            this.submitStatus = 'error';
+            return;
+          }
+
+          window.handleContactForm({ ...this.formData, massageLabel })
+            .then(() => {
+              this.loading = false;
+              this.submitStatus = 'success';
+              this.formData = this.emptyForm(); // svuota i campi ma lascia visibile la conferma
+            })
+            .catch(() => {
+              this.loading = false;
+              this.submitStatus = 'error';
+            });
+        }
+      }
+    }
+  </script>
+
+  <!-- Script AOS (Animate on Scroll) per le animazioni -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      AOS.init({
+        duration: 800,
+        easing: 'ease-out-quad',
+        once: true,
+        offset: 80
+      });
+    });
+  </script>
+
+  <!-- Script esterno per gestire il form (form-handler.js) -->
+  <script src="form-handler.js?v=4"></script>
+
+</body>
+</html>
